@@ -1,0 +1,14 @@
+.env
+vendor/
+node_modules/
+
+*.log
+
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/
+
+public/img/profiles/*
+!public/img/profiles/.gitkeep
