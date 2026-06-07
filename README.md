@@ -1,61 +1,106 @@
-# Cafeteria PHP Project
+# ☕ Sip & Savor - Cafeteria Management System
 
-A custom PHP MVC (Model-View-Controller) web application for managing a cafeteria. This project uses vanilla PHP without external frameworks, featuring a custom router and database integration.
+A full-stack Cafeteria Management System built with **PHP MVC Architecture** and **MySQL**. The system enables customers to place orders and manage their accounts, while administrators can manage products, users, orders, and sales reports.
 
 ## Features
 
-*   **Custom MVC Architecture:** Clean separation of concerns with Models, Views, and Controllers.
-*   **Custom Router:** Handles friendly URLs via `public/index.php` and `.htaccess`.
-*   **Database Integration:** Basic MySQL database configuration.
-*   **Autoloading:** Automatically loads controllers, models, and core classes.
+* User Registration & Login
+* Role-Based Access Control (Admin / Customer)
+* Product Management (CRUD)
+* User Management
+* Order Creation & Tracking
+* Revenue & Sales Reports
+* Profile Management
+* Image Upload Support
+* Responsive Dashboard
 
-## Prerequisites
+## Tech Stack
 
-*   PHP 7.4 or higher
-*   MySQL/MariaDB
-*   Apache Server (with `mod_rewrite` enabled for `.htaccess` routing)
+### Backend
+
+* PHP
+* PDO
+* MySQL
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+
+### Tools & Libraries
+
+* Font Awesome
+* Google Fonts
+
+## Architecture
+
+The project follows the MVC (Model-View-Controller) pattern:
+
+```text
+Controller → Model → Database
+      ↓
+     View
+```
 
 ## Project Structure
 
 ```text
-cafeteria/
-├── app/
-│   ├── config/      # Database and application configuration
-│   ├── Controllers/ # Application controllers
-│   ├── Core/        # Core system classes (App, Controller, Database)
-│   ├── database/    # Database scripts/migrations
-│   ├── Models/      # Database models
-│   └── Views/       # HTML view templates
-├── public/
-│   ├── index.php    # Application entry point
-│   └── .htaccess    # Apache rewrite rules
-└── README.md
+app/
+├── Controllers
+├── Models
+├── Views
+├── Core
+├── Helpers
+
+database/
+public/
+
+index.php
+router.php
 ```
 
-## Setup and Installation
+## ⚙️ Installation
 
-1. **Clone the repository** or copy the project files to your web server's root directory (e.g., `htdocs`, `/var/www/html/`).
-2. **Setup the Database:**
-   * Create a local MySQL database named `cafeteria`.
-   * Import any existing SQL scripts located in `app/database/` to set up your tables.
-3. **Configure the Environment:**
-   * Open `app/config/config.php`.
-   * Update the database credentials to match your local setup:
-     ```php
-     define('DB_HOST','localhost');
-     define('DB_USER','your_username');
-     define('DB_PASS','your_password');
-     define('DB_NAME','cafeteria');
-     define('URL_ROOT','http://localhost/cafeteria'); // Adjust based on your setup
-     ```
-4. **Configure Apache:**
-   * Ensure that Apache's `mod_rewrite` is enabled.
-   * Make sure the Document Root is pointing to the parent directory or properly routes to the `public/` directory so that `public/index.php` handles incoming requests.
+### Clone Repository
 
-## Usage
+```bash
+git clone https://github.com/YOUR_USERNAME/cafeteria-management-system-php-mvc.git
+cd cafeteria-management-system-php-mvc
+```
 
-Access the application through your web browser by navigating to the URL root defined in your config, for example: `http://localhost/cafeteria/public/`. The custom router will automatically map the URL segments to the matching Controller and Method. For example, `http://localhost/cafeteria/public/users/profile` maps internally to the `Users` controller and its `profile` method.
+### Configure Database
 
-## License
+Create a MySQL database and import the SQL files from the `database` folder.
 
-This project is open-source and available under the MIT License.
+Update database credentials in:
+
+```text
+app/config/config.php
+```
+
+### Run Project
+
+Using PHP built-in server:
+
+```bash
+php -S localhost:8000 router.php
+```
+
+Open:
+
+```text
+http://localhost:8000
+```
+
+## Learning Outcomes
+
+This project demonstrates:
+
+* MVC Architecture
+* Authentication & Authorization
+* CRUD Operations
+* Session Management
+* Database Relationships
+* File Upload Handling
+* Responsive Web Design
